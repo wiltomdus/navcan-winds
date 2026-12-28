@@ -28,3 +28,15 @@ Docktail routes HTTPS to container port 8501. The health check tests Streamlit. 
 Each station and exact validity window contributes one bulletin. The most recent issue wins, with ties resolved by document ID and entry order. Windows with different boundaries can overlap. The date range includes all starts on both selected UTC dates.
 
 Statistics weight each window equally. Speed and temperature use population variance. Direction uses the circular mean and one minus the mean resultant length for circular variance. Calm winds have no direction. Missing readings are excluded from that metric and exported as blanks. The CSV includes all measurements for the selected forecasts.
+
+## Analysis views
+
+Use the sidebar to switch views. Shared windows require matching UTC start and end times and usable values for every selected station and altitude. The wind rose uses one altitude. Revisions require two distinct issues and a level in either issue. Coverage counts absent levels and missing readings within each station's available windows.
+
+- **Thresholds** count inclusive matches as a percentage of available readings. The analysis CSV includes group totals and matching windows.
+- **Heatmap** colors actual validity intervals. The latest issue wins overlapping portions at a given level. The CSV includes all filtered windows.
+- **Wind rose** groups known non-calm directions into 16 compass sectors. Percentages use directional readings as the denominator. The CSV includes counts per speed band and sector and station totals for calm and missing headings.
+- **Wind components** use wind speed times the cosine and sine of wind direction minus true course. Positive components indicate headwind and wind from the right. The CSV includes per-window components and group statistics in knots.
+- **Revisions** compare the first and latest distinct issue times. Added and removed levels remain visible. Changes are latest minus first, with direction wrapped to −180° through just under 180°. Lead time is validity start minus issue time in hours. The CSV includes single-issue windows with blank changes.
+
+The original forecast CSV contains latest readings only. Each analysis CSV reflects its own controls.

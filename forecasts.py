@@ -31,8 +31,8 @@ def parse(text):
     return issued, start, end, levels
 
 
-def normalize(station, documents):
-    latest = {}
+def normalize(station, documents, *, revisions=False):
+    windows = {}
     skipped = 0
     for document in documents:
         try:
@@ -50,13 +50,24 @@ def normalize(station, documents):
                 continue
             window = (start, end)
             rank = (issued, document["_id"], position)
-            if window not in latest or rank > latest[window][0]:
-                latest[window] = (rank, levels)
+            issues = windows.setdefault(window, {})
+            if issued not in issues or rank > issues[issued][0]:
+                issues[issued] = (rank, levels)
 
     rows = []
-    for (start, end), (rank, levels) in sorted(latest.items()):
+    history = []
+    for (start, end), issues in sorted(windows.items()):
+        first, last = min(issues), max(issues)
+        levels = issues[last][1]
         for altitude, measurements in sorted(levels.items()):
-            rows.append((station, altitude, start, end, rank[0], *measurements))
+            rows.append((station, altitude, start, end, last, *measurements))
+        if revisions:
+            initial = issues[first][1]
+            for altitude in sorted(initial.keys() | levels.keys()):
+                history.append((station, altitude, start, end, first, last,
+                                initial.get(altitude), levels.get(altitude)))
+    if revisions:
+        return rows, skipped, history
     return rows, skipped
 
 

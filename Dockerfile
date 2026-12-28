@@ -2,7 +2,7 @@ FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
-COPY forecasts.py app.py ./
+COPY forecasts.py analytics.py app.py ./
 ENV STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
 USER 1000:1000
 EXPOSE 8501
